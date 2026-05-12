@@ -1,0 +1,345 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 50px 20px;
+
+  background: #ffffff;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+
+  position: fixed;
+
+  width: 500px;
+  height: 500px;
+
+  top: -150px;
+  right: -150px;
+
+  background: rgba(120, 170, 255, 0.16);
+
+  border-radius: 50%;
+
+  filter: blur(20px);
+
+  animation: float1 8s ease-in-out infinite;
+
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+
+  position: fixed;
+
+  width: 400px;
+  height: 400px;
+
+  bottom: -120px;
+  left: -120px;
+
+  background: rgba(120, 170, 255, 0.16);
+
+  border-radius: 50%;
+
+  filter: blur(20px);
+
+  animation: float2 10s ease-in-out infinite;
+
+  z-index: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 780px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border-radius: 30px;
+
+  overflow: hidden;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+  animation: fade 0.5s ease;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+.topo-img {
+  width: 100%;
+  height: 300px;
+
+  object-fit: cover;
+
+  display: block;
+
+  border-bottom: 5px solid #8b5e3c;
+}
+
+.content {
+  padding: 40px;
+}
+
+.titulo-box {
+  background: #f7f5f2;
+
+  border-radius: 22px;
+
+  padding: 25px;
+
+  margin-bottom: 35px;
+
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  border: 1px solid #ece7e2;
+}
+
+h1,
+h2,
+h3 {
+  text-align: center;
+
+  color: #8b5e3c;
+
+  margin-bottom: 12px;
+
+  font-weight: bold;
+
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+
+  color: #8b5e3c;
+}
+
+h3 {
+  font-size: 1.2rem;
+
+  color: #8b5e3c;
+
+  margin-bottom: 0;
+}
+
+form {
+  display: flex;
+
+  gap: 14px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 35px;
+}
+
+input {
+  flex: 1;
+
+  min-width: 220px;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 16px;
+
+  background: #f4f4f4;
+
+  font-size: 1rem;
+
+  transition: 0.3s;
+
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+input:focus {
+  outline: none;
+
+  background: white;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 0 3px rgba(140, 171, 116, 0.25);
+}
+
+button {
+  padding: 16px 28px;
+
+  border: none;
+
+  border-radius: 16px;
+
+  background: #8b5e3c;
+
+  color: white;
+
+  font-size: 1rem;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  box-shadow: 0 5px 15px rgba(139, 94, 60, 0.3);
+}
+
+button:hover {
+  background: #6f472d;
+
+  transform: translateY(-3px);
+}
+
+ul {
+  list-style: none;
+
+  max-height: 320px;
+
+  overflow-y: auto;
+
+  padding-right: 6px;
+}
+
+ul::-webkit-scrollbar {
+  width: 8px;
+}
+
+ul::-webkit-scrollbar-track {
+  background: #ececec;
+
+  border-radius: 20px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: #a68a72;
+
+  border-radius: 20px;
+}
+
+li {
+  background: white;
+
+  padding: 18px;
+
+  margin-bottom: 14px;
+
+  border-radius: 18px;
+
+  border-left: 6px solid #8b5e3c;
+
+  color: #333;
+
+  font-size: 1rem;
+
+  transition: 0.25s;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+li:hover {
+  transform: translateX(6px);
+
+  background: #faf8f5;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float1 {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  50% {
+    transform: translateY(25px) translateX(-15px);
+  }
+
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+@keyframes float2 {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  50% {
+    transform: translateY(-20px) translateX(20px);
+  }
+
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .content {
+    padding: 25px;
+  }
+
+  .topo-img {
+    height: 220px;
+  }
+
+  .titulo-box {
+    padding: 20px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+}
